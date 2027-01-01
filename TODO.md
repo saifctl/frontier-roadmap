@@ -28,6 +28,11 @@ infrastructure — the part of AI where money currently concentrates.
   and ngram-draft vs model-draft. Stacks with KV savings — agents-per-GPU =
   KV footprint × decode speed, both multipliers compound. Exact-output
   guarantee makes it the safest speedup that exists.
+- [ ] **Post-train → quantize → serve loop** — Unsloth QLoRA SFT/DPO of a 4B
+  model on the T4, export to GGUF, benchmark in llama.cpp vs stock. The full
+  local-AI product pipeline on one runtime; also the practical way to produce
+  custom draft models for speculative decoding. Paid subscription capacity —
+  idle GPU-hours are the real waste.
 - [ ] **Many-agents-on-one-GPU** — the headline LastKV demo, replicated at
   consumer scale: max concurrent long-context sessions a T4 can serve before
   SLO breach, with and without shared-KV. Artifact: concurrency curve. Why:
