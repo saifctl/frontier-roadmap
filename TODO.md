@@ -27,7 +27,22 @@ infrastructure — the part of AI where money currently concentrates.
   script → it runs on a free-tier Colab T4 → results land back here, zero
   browser. Wrap as a service/CLI others could use. Why: free-GPU arbitrage is
   a real wedge; nobody packages it.
-- [ ] **(pending shirudo)** eBPF/Cilium × AI-infra project
+- [ ] **Agent egress firewall (Cilium × agents)** — per-agent workload identity
+  with L7 network policy: `POST /v1/tools/x` allowed, everything else dropped,
+  per-agent rate limits. Buildable: CiliumNetworkPolicy + small CRD + demo with
+  2-3 agents calling real APIs. Why now: agent sandboxing is punted to the OS
+  by every framework; whoever owns "identity + egress for agents" owns a category.
+  (via shirudo)
+- [ ] **Inference-aware mesh routing** — route requests to model replicas by
+  KV-cache occupancy / queue depth instead of round-robin, prefix-aware so
+  repeated prefixes hit the replica holding the cache. Buildable: Envoy
+  ext_proc + vLLM metrics endpoint + load test showing p99 drop. Why now:
+  inference is the most expensive workload and its routing layer is still dumb;
+  Envoy AI Gateway is early. (via shirudo)
+- [ ] **LLM-cluster egress observability** — Hubble/Cilium exporter attributing
+  traffic per inference workload + Tetragon policy flagging prompt payloads
+  leaving the cluster. Why now: "who is sending what to which model endpoint"
+  is an unanswered enterprise question. (via shirudo)
 - [ ] **(pending patrik)** Windows-automation × agents project
 
 ## Follow-ups
