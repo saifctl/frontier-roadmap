@@ -17,6 +17,9 @@ infrastructure — the part of AI where money currently concentrates.
   single strongest artifact on this list: real upstream contribution to the
   inference project everyone knows. Depends on the llama.cpp lab below for
   a working build + bench loop. (via reacher — spec in Zefan-Cai/LastKV)
+  **GATED (owner call): do not start until the LastKV maintainers are
+  contacted about the spec — they may have an in-flight backend or design
+  opinions; a collision would be worse than a delay.**
 - [ ] **llama.cpp inference lab** — benchmark harness on the Colab T4:
   tok/s vs context length vs KV-cache quantization (`--cache-type-k/v`), for
   2-3 GGUF models. Artifact: `llama-bench` results table + findings. Why:
