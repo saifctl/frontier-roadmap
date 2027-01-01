@@ -11,6 +11,12 @@ infrastructure — the part of AI where money currently concentrates.
   claim at small scale: cache bytes/token before vs after, perplexity delta.
   Artifact: benchmark repo + post. Why: KV cache is *the* inference bottleneck;
   nobody has public "does it work on a $200 card" data. Repo: github.com/Zefan-Cai/LastKV
+- [ ] **LastKV backend for llama.cpp** — implement the shared-KV engine spec
+  upstream left open (README lists "Apple Silicon MLX / llama.cpp Engine Spec"
+  with no backend). A merged llama.cpp PR touching KV-cache internals is the
+  single strongest artifact on this list: real upstream contribution to the
+  inference project everyone knows. Depends on the llama.cpp lab below for
+  a working build + bench loop. (via reacher — spec in Zefan-Cai/LastKV)
 - [ ] **llama.cpp inference lab** — benchmark harness on the Colab T4:
   tok/s vs context length vs KV-cache quantization (`--cache-type-k/v`), for
   2-3 GGUF models. Artifact: `llama-bench` results table + findings. Why:
@@ -66,3 +72,7 @@ infrastructure — the part of AI where money currently concentrates.
   CLI path (`--auth=adc`) works; revisit MCP only if we want agents driving Colab
 - [ ] llama.cpp source build still compiling on `train` (~16% last check);
   llama-cpp-python cu126 wheel install was interrupted — pick whichever lands
+- [ ] Scout (via reacher): REA — open-source MCP server giving agents
+  Ghidra/IDA/JADX reverse-engineering; Harness² — Google's open-source
+  self-improving agent harness; author's repo hub github.com/patchy631
+  (90+ agent projects) as a mining list for Tier 3 candidates
