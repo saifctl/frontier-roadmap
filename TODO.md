@@ -43,7 +43,19 @@ infrastructure — the part of AI where money currently concentrates.
   traffic per inference workload + Tetragon policy flagging prompt payloads
   leaving the cluster. Why now: "who is sending what to which model endpoint"
   is an unanswered enterprise question. (via shirudo)
-- [ ] **(pending patrik)** Windows-automation × agents project
+- [ ] **Windows AI workload scheduler** — Task Scheduler orchestration for local
+  agent/inference jobs: retries, dependencies, power-state awareness,
+  GPU/CPU/memory limits, artifact capture, webhook triggers. Why now: Windows
+  workstations are becoming local AI nodes with no production job infra.
+  Pain-proven: the sleeping-laptop problem killed hunts all December.
+  (via patrik)
+- [ ] **Local-inference observability toolkit** — CLI + service that inventories
+  CPU/GPU/NPU, benchmarks llama.cpp/Ollama/ONNX/DirectML models, tracks
+  thermals/latency, exports Prometheus. Natural extension of the llama.cpp lab.
+  Commercial angle: tuning/support product for local AI. (via patrik)
+- [ ] **Agent-native Windows ops console** — typed PowerShell control plane with
+  permissions, dry-run, audit logs — deterministic primitives instead of
+  free-form shell for agents. (via patrik)
 
 ## Follow-ups
 
