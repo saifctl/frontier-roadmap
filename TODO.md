@@ -77,8 +77,8 @@ infrastructure — the part of AI where money currently concentrates.
 ## Follow-ups
 
 - [ ] Verify `--high-mem` entitlement on Colab (interrupted probe)
-- [ ] LastKV: check whether `lastkv retrofit` runs on Turing (Triton/sm_75
-  kernel compat) before committing to Tier 1 #1
+- [x] LastKV: check whether `lastkv retrofit` runs on Turing (Triton/sm_75
+  kernel compat) before committing to Tier 1 #1 — see [labs/results/lab04-lastkv.md](labs/results/lab04-lastkv.md) (`hf_retrofit` works in fp16 on T4; `sliding_1c_kernels`/`qwen3_5` blocked by Ampere-only FA, FP8 blocked on `sm_75`)
 - [ ] Colab MCP for agy is configured but its OAuth never completed — the
   CLI path (`--auth=adc`) works; revisit MCP only if we want agents driving Colab
 - [ ] llama.cpp source build still compiling on `train` (~16% last check);
