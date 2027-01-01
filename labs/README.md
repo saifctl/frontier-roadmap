@@ -8,8 +8,9 @@ Each lab maps to Tier 1 items in [TODO.md](../TODO.md):
 | Lab | Directory | Goal | Results |
 |---|---|---|---|
 | Lab 01 | [lab01-llamacpp/](lab01-llamacpp/) | Build/verify `llama.cpp` CUDA (`sm_75`) and benchmark tok/s across contexts (`512`, `2048`, `8192`) and KV cache types (`f16`, `q8_0`, `q4_0`) | [results/lab01-llamacpp.md](results/lab01-llamacpp.md) |
-| Lab 02 | [lab02-speculative/](lab02-speculative/) | Speculative decoding (`Qwen3-4B` target + `Qwen3-0.6B` draft): acceptance rate and end-to-end tok/s on code, JSON, and prose | [results/lab02-speculative.md](results/lab02-speculative.md) |
-| Lab 03 | [lab03-posttrain/](lab03-posttrain/) | Runnable Unsloth QLoRA SFT (`r=16`) skeleton for a 4B model with tiny Alpaca dataset and GGUF export | [results/lab03-posttrain.md](results/lab03-posttrain.md) |
+| Lab 02 | [lab02-speculative/](lab02-speculative/) | Speculative decoding (`Qwen3-4B` & `Qwen3-14B` targets + `Qwen3-0.6B` draft): acceptance rate, VRAM fit, and end-to-end tok/s on code, JSON, and prose | [results/lab02-speculative.md](results/lab02-speculative.md) |
+| Lab 03 | [lab03-posttrain/](lab03-posttrain/) | Unsloth QLoRA SFT (`r=16`, 60 steps on `yahma/alpaca-cleaned`), `Q4_K_M` GGUF export, and post-tune vs. stock `llama.cpp` evaluation | [results/lab03-posttrain.md](results/lab03-posttrain.md) |
+| Lab 04 | [lab04-lastkv/](lab04-lastkv/) | LastKV (`Zefan-Cai/LastKV`) feasibility & Turing (`sm_75`) Triton/CUDA kernel compatibility probe + small-donor `hf_retrofit` test | [results/lab04-lastkv.md](results/lab04-lastkv.md) |
 
 ## Prerequisites
 
@@ -101,9 +102,24 @@ colab --auth=adc exec -s train --timeout 300 --env DETACHED=0 -f labs/lab03-post
 colab --auth=adc exec -s train --timeout 300 -f labs/lab03-posttrain/train_qlora_sft.py
 ```
 
-3. **Full fine-tune + GGUF export** (optional — **UNVERIFIED** during smoke check):
+3. **Full fine-tune + GGUF export** (run detached for >2 min jobs — ~17 min end-to-end on T4):
 
 ```bash
 colab --auth=adc exec -s train --timeout 600 -f labs/lab03-posttrain/train_qlora_sft.py \
   --env MAX_STEPS=60 --env DATASET_NAME=yahma/alpaca-cleaned --env EXPORT_GGUF=1 --env QUANT_METHOD=q4_k_m
+```
+
+4. **Evaluate exported `Q4_K_M` GGUF vs. stock `Q4_K_M` in `llama.cpp`:**
+
+```bash
+colab --auth=adc exec -s train --timeout 300 -f labs/lab03-posttrain/eval_gguf_vs_stock.py
+```
+
+## Lab 04 — LastKV Feasibility & Turing (`sm_75`) Compatibility Probe
+
+Tests `Zefan-Cai/LastKV` Triton kernels, `sliding_1c` FlashAttention dispatch, Hopper paged QSA kernels, `Qwen3.5` CUDA retrofit, and an end-to-end `hf_retrofit` run on `Qwen/Qwen3-0.6B` directly on the T4:
+
+```bash
+# Clone & install LastKV (preserving Colab torch), then run the probe:
+colab --auth=adc exec -s train --timeout 300 -f labs/lab04-lastkv/probe_lastkv_t4.py
 ```
