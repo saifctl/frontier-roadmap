@@ -22,6 +22,12 @@ infrastructure — the part of AI where money currently concentrates.
   2-3 GGUF models. Artifact: `llama-bench` results table + findings. Why:
   quantified intuition for "what fits in 15GB" is the daily bread of inference work.
   (build already in flight on session `train`)
+- [ ] **Speculative decoding on commodity GPU** — llama.cpp has it built in
+  (`--model-draft`, `llama-speculative`): Qwen3-0.6B draft + Qwen3-4B target
+  fits the T4. Measure: acceptance rate vs task type, end-to-end tok/s gain,
+  and ngram-draft vs model-draft. Stacks with KV savings — agents-per-GPU =
+  KV footprint × decode speed, both multipliers compound. Exact-output
+  guarantee makes it the safest speedup that exists.
 - [ ] **Many-agents-on-one-GPU** — the headline LastKV demo, replicated at
   consumer scale: max concurrent long-context sessions a T4 can serve before
   SLO breach, with and without shared-KV. Artifact: concurrency curve. Why:
