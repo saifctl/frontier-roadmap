@@ -11,6 +11,11 @@ infrastructure — the part of AI where money currently concentrates.
   claim at small scale: cache bytes/token before vs after, perplexity delta.
   Artifact: benchmark repo + post. Why: KV cache is *the* inference bottleneck;
   nobody has public "does it work on a $200 card" data. Repo: github.com/Zefan-Cai/LastKV
+  - [x] Small-donor retrofit on the T4 (Qwen3-0.6B): cache size before/after
+    and perplexity delta — [lab04](labs/results/lab04-lastkv.md)
+  - [ ] Held-out test perplexity for the unfrozen-attention checkpoint
+    (UNVERIFIED: the VM was recycled before it ran)
+  - [ ] Post
 - [ ] **LastKV backend for llama.cpp** — implement the shared-KV engine spec
   upstream left open (README lists "Apple Silicon MLX / llama.cpp Engine Spec"
   with no backend). A merged llama.cpp PR touching KV-cache internals is the
@@ -26,18 +31,26 @@ infrastructure — the part of AI where money currently concentrates.
   tok/s vs context length vs KV-cache quantization (`--cache-type-k/v`), for
   2-3 GGUF models. Artifact: `llama-bench` results table + findings. Why:
   quantified intuition for "what fits in 15GB" is the daily bread of inference work.
-  (build already in flight on session `train`)
+  - [x] Harness, results table and findings for one model, Qwen3-4B Q4_K_M —
+    [lab01](labs/results/lab01-llamacpp.md)
+  - [ ] Same matrix on 1-2 more GGUF models
 - [ ] **Speculative decoding on commodity GPU** — llama.cpp has it built in
   (`--model-draft`, `llama-speculative`): Qwen3-0.6B draft + Qwen3-4B target
   fits the T4. Measure: acceptance rate vs task type, end-to-end tok/s gain,
   and ngram-draft vs model-draft. Stacks with KV savings — agents-per-GPU =
   KV footprint × decode speed, both multipliers compound. Exact-output
   guarantee makes it the safest speedup that exists.
+  - [x] Model-draft acceptance rate and tok/s on code, JSON and prose, 4B and
+    14B targets — [lab02](labs/results/lab02-speculative.md)
+  - [ ] ngram-draft vs model-draft comparison
 - [ ] **Post-train → quantize → serve loop** — Unsloth QLoRA SFT/DPO of a 4B
   model on the T4, export to GGUF, benchmark in llama.cpp vs stock. The full
   local-AI product pipeline on one runtime; also the practical way to produce
   custom draft models for speculative decoding. Paid subscription capacity —
   idle GPU-hours are the real waste.
+  - [x] QLoRA SFT of Qwen3-4B, GGUF export, llama.cpp benchmark vs stock —
+    [lab03](labs/results/lab03-posttrain.md)
+  - [ ] DPO
 - [ ] **Many-agents-on-one-GPU** — the headline LastKV demo, replicated at
   consumer scale: max concurrent long-context sessions a T4 can serve before
   SLO breach, with and without shared-KV. Artifact: concurrency curve. Why:
@@ -86,8 +99,12 @@ infrastructure — the part of AI where money currently concentrates.
   kernel compat) before committing to Tier 1 #1 — see [labs/results/lab04-lastkv.md](labs/results/lab04-lastkv.md) (`hf_retrofit` works in fp16 on T4; `sliding_1c_kernels`/`qwen3_5` blocked by Ampere-only FA, FP8 blocked on `sm_75`)
 - [ ] Colab MCP for agy is configured but its OAuth never completed — the
   CLI path (`--auth=adc`) works; revisit MCP only if we want agents driving Colab
-- [ ] llama.cpp source build still compiling on `train` (~16% last check);
-  llama-cpp-python cu126 wheel install was interrupted — pick whichever lands
+- [x] llama.cpp on the T4: settled on the official prebuilt CUDA binaries
+  (`b13893`). The source build reached 36% before Colab recycled the VM, so a
+  full source build there stays UNVERIFIED
+- [ ] Commit the scripts' raw JSON output under `labs/results/raw/` on the next
+  run; the lab01-lab04 originals were never committed and were not found locally
+- [ ] Public writeup for lab01-lab04 (ranking rule (a) asks for repo + writeup)
 - [ ] Scout (via reacher): REA — open-source MCP server giving agents
   Ghidra/IDA/JADX reverse-engineering; Harness² — Google's open-source
   self-improving agent harness; author's repo hub github.com/patchy631

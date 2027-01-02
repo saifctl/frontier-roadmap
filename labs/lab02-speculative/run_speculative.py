@@ -18,7 +18,7 @@ Optional env vars:
     DRAFT_MODEL      Path to draft GGUF (default: /content/models/qwen3-0.6b-draft.gguf)
     CTX_SIZE         Context size (default: 2048)
     GEN_TOKENS       Tokens to generate per prompt (default: 192)
-    DRAFT_MAX        Max draft tokens per step (default: 8)
+    DRAFT_MAX        Max draft tokens per step (default: 5)
     OUT_MD           Markdown output path (default: /content/lab02_results.md)
     OUT_JSON         JSON output path (default: /content/lab02_results.json)
 """
