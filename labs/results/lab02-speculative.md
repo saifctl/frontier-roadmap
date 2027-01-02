@@ -36,6 +36,12 @@
 | `json` | 19.00 | 26.40 | **1.39×** | **51.3%** | **3.54** | 267 / 137 | 15.08 | 12.85 |
 | `prose` | 18.50 | 21.30 | **1.15×** | **38.2%** | **2.89** | 327 / 125 | 14.65 | 14.56 |
 
+## Limitations
+
+- One prompt per category (`code`, `json`, `prose`), so these numbers describe three prompts, not the categories in general.
+- Each figure is a single reported run with no repeats or variance, so small differences may be noise.
+- Speedups are generation tok/s, not wall time. In the 4B `json` case at `--spec-draft-n-max 5` wall time did not improve: `5.46 s` baseline vs `5.95 s` speculative, despite the 1.19× tok/s gain.
+
 ## Key Findings
 
 1. **Structured JSON delivers a clear lossless speedup (+19% to +53% on 4B; +39% on 14B):** Because JSON keys, braces, and schema fields have low token entropy, the 0.6B draft reaches **68.1% acceptance** at `n_max=5` on 4B (**70.6 tok/s**, 1.19×), **58.6% acceptance / 5.62 mean tokens/step** at `n_max=8` on 4B (**90.5 tok/s**, 1.53×), and **51.3% acceptance** at `n_max=5` on 14B (**26.4 tok/s**, 1.39×, cutting wall time from `15.08 s` to `12.85 s`).
