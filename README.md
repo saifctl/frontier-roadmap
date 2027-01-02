@@ -50,4 +50,4 @@ T4. No datacenter required — that's the point.
 
 ## License
 
-[MIT](LICENSE).
+[Apache-2.0](LICENSE). Copyright 2027 saifctl.
