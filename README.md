@@ -31,4 +31,3 @@ Upstream bugs found along the way are filed on
 
 Everything runs on a headless Colab T4 via
 [google-colab-cli](https://github.com/googlecolab/google-colab-cli).
-Start here: [docs/guest-colab-prompt.md](docs/guest-colab-prompt.md).
